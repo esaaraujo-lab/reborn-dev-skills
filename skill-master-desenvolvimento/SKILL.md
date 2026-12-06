@@ -25,6 +25,7 @@
 - **reborn-midi** — `custom-skills/reborn-midi/SKILL.md` — MIDI no standalone, conversão MIDI → patterns, editor de patterns MIDI, MIDI no plugin. Usar: para trabalho de MIDI.
 - **reborn-bitcrusher-meters** — `custom-skills/reborn-bitcrusher-meters/SKILL.md` — bitcrusher F38-BCSH + medidores com CLIP (chunk `BCSH` v1). Usar: para trabalho no Master Rack.
 - **reborn-sampler-kit** — `custom-skills/reborn-sampler-kit/SKILL.md` — sampler 3-M4T1C + kit padrão de 11 lanes (chunk `SMPL` v1). Usar: para trabalho no sampler ou no kit.
+- **manuais-roland** — `custom-skills/manuais-roland/SKILL.md` — manuais Roland (hardware TR-909/TR-808/TB-303 + plugins Roland Cloud) como referência viva: tabelas por máquina, comparação com o código e correções priorizadas; migração `.RBS`→MIDI. Usar: para corrigir uma máquina contra o original documentado.
 
 ## 3 — QC e processo
 
