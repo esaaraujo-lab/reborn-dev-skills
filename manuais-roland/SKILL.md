@@ -297,6 +297,53 @@ existe?; COMP do BD/SD — o que faz de fato; CONDITION da 303 — o que
 muda; distribuição do RANDOMIZE; versão instalada; lista de parâmetros
 que a DAW expõe; canal MIDI; se o plugin envia CCs.
 
+**Hands-on nos VST3 do Elton (06/12/2026 — confirmado por
+strings/Script.xml/Preset.bin, sem executar; notas em
+`research_notes/plugins-roland/*/analise.md`, skills
+`plugin-*/SKILL.md`):**
+- **909 — accent é só TOTAL no plugin** (sem accent por voz; o nosso
+  motor já faz assim). **Flam discreto em ms:** 9 tipos (0, 20–48 ms em
+  passos de 4 ms) — mapear no nosso knob 0–127: 20→45, 24→54, 28→63,
+  32→72, 36→81, 40→90, 44→99, 48→108. **COMP/BOOST por voz** com
+  defaults extraídos (Attack 158, Release 49, Thre 8/40, Gain 47/80,
+  Ratio 3/13, Knee 0/9; BOOST 128 neutro). **LAST STEP e shuffle por
+  voz** (o Preset 003 é polirrítmico de fábrica); sub-step por passo.
+  **O plugin 1.1.3 é o motor do TR-8S** (ACB/FM/PCM por slot, Scatter,
+  Motion, delay/reverb/MFX, LFO por voz, sidechain) — não o 909 de
+  2018. Banco de fábrica decodificado (nibbles): 9 kits com valores
+  reais, 128 patterns. O painel clássico do nosso `layout.tsv` já é
+  idêntico ao do plugin — nada a mudar no layout. Ainda a confirmar no
+  Windows: choke CH→OH, accent alonga o decay?, o que o BOOST faz,
+  nomes dos FX.
+- **808 — TUNE+DECAY nas 11 vozes** (o nosso só tem nível em
+  LT/MT/HT/RS/CP/CB/CH); **PAN (0–255) e GAIN (0–161) por voz**;
+  **COMP por voz e por kit** (8 controles: ataque 10, liberação 20,
+  limiar 28, ganho 46, razão 11, joelho 4); reverb (7 tipos), delay
+  (4 tipos), MFX (21 tipos) por kit + efeito por voz. Sequenciador:
+  shuffle global × por voz, **flam no 808 (0–48 ms)**, sub-passos,
+  batida fraca, scatter, probabilidade, motion, comprimento e variação
+  por voz. **Mapa de CCs diferente do ReBirth** (CC 7/9/20–88, notas
+  24–33 de controle) — mapa da família TR-8S; confirmar se o 909
+  partilha o mesmo mapa. Banco: 10 kits + 32 presets.
+- **303 — RANDOMIZE medido:** NOTE 50 / GATE 75 / ACCENT 50 / SLIDE
+  50, tônica E1 (28), faixa E1–B2 (28–47), máscara de notas 2228;
+  GENERATE cria, MODIFY preserva ritmo e tom. **PLAY MODE**
+  (frente/trás/vai-e-volta/invertido/aleatório) e **SCALE** (1/8T, 1/16T,
+  1/16, 1/32) por pattern. **CONDITION / DRIVE (6 tipos) / DELAY com
+  TEMPO SYNC** (16 valores rítmicos 1/32–1/1). Banco decodificado: 64
+  patches × 4643 bytes + 64 patterns × 560 bytes
+  (`KoaBankFile00003PG-TB303`); 47 patches e 32 patterns nomeados.
+  Defaults divergem do ReBirth (0–255 vs 0–127) — importar patch exige
+  converter escala. **Divergência aberta:** transporte por nota — o
+  manual convertido diz variações nas notas 36–48 (RUN 49, STOP 51,
+  GENERATE 54, MODIFY 56, UNDO 58); a §5 acima diz 60–72 (73, 75, 78,
+  80, 82). Mesmo desenho, 2 oitavas de diferença; o binário não
+  desempata por strings — confirmar no Windows do Elton.
+- **707 / RE-201 / JV-1080 / JUPITER-8:** skills próprias
+  (`plugin-tr-707`, `plugin-re-201`, `plugin-jv-1080`,
+  `plugin-jupiter-8`) — ver o plano
+  `memory/plugins-roland-plano.md`.
+
 **Caveats:** os manuais não dão faixas numéricas dos knobs nem internos
 de DSP; o manual da 909 tem erros de copia-e-cola (cita "TR-808" em duas
 opções; a descrição do SNAPPY é cópia da do DECAY) — não confiar
@@ -323,14 +370,19 @@ cegamente no texto.
 
 ## 7. Material do Elton — pedir / quando chegar
 
-- **Plugins Roland (tem os 3, comprados):** ele ofereceu mandar os
-  arquivos VST3 para análise. **Ficam PRIVADOS — nunca no repo nem no
-  backup.** Limite honesto: nesta máquina Linux **não dá para EXECUTAR**
-  plugins VST3 de Windows/macOS (não dá para ouvir nem testar ao vivo);
-  dá para inspecionar estrutura/parâmetros/recursos e comparar com o
-  nosso código.
-- **Quando o material chegar:** comparar parâmetro por parâmetro com o
-  nosso código (motor + UI) e anotar na §5 o que falta/diverge.
+- **Plugins Roland (tem os 7, comprados):** chegaram no Drive
+  06/12/2026 15:11 (pasta `1tQ8jlnrnI33_vdu0LP9k74EjyO0qm1OW` — TR-909,
+  TR-808, TB-303, TR-707, RE-201, JV-1080, JUPITER-8, cada um com
+  `.vst3` + zip de imagens + Script/Patch/Manual) e foram baixados para
+  `~/workspace/tools/roland-vst3/` (privado). **Ficam PRIVADOS — nunca no
+  repo nem no backup.** Limite honesto: nesta máquina Linux **não dá
+  para EXECUTAR** plugins VST3 de Windows/macOS (não dá para ouvir nem
+  testar ao vivo); dá para inspecionar estrutura/parâmetros/recursos e
+  comparar com o nosso código.
+- **Análise hands-on feita 06/12/2026:** 7 skills (`plugin-tr-909`,
+  `plugin-tr-808`, `plugin-tb-303`, `plugin-tr-707`, `plugin-re-201`,
+  `plugin-jv-1080`, `plugin-jupiter-8`) + 7 skins ramificadas + plano
+  `memory/plugins-roland-plano.md`. Achados na §5 acima.
 - **.RBS dele (2000–2004):** chegaram no Drive 06/12 14:41 (pasta
   `1Zuf2kVqnFKzHohWRQczHTpCvvnSbMpVR`, 19 .RBS: 2002 Arrogancia,
   Arrogancia Rmx, MORFINA, JEOVÁ, Eb@ss, Eb@ss Rmx, Pandeiro Remix,
@@ -379,6 +431,23 @@ cegamente no texto.
 18. **303: gate 50% vs 58,3%, glide ~17 ms vs ~12 ms, duty da quadrada**
     — medir antes de tocar; TUNE ±12 vs ±5–7 semitonos é decisão de
     "modo hardware".
+19. **Flam discreto do plugin** (0, 20–48 ms) — mapear no knob 0–127
+    (909: 20→45 … 48→108); aplicar também ao 808 (flam 0–48 ms no
+    plugin).
+20. **COMP/BOOST por voz no 909 e COMP no 808** (defaults extraídos na
+    §5) — primeiro como parâmetro/CC (CC 22/27 são os buracos do mapa),
+    DSP depois.
+21. **RANDOMIZE da 303 com SCALE SETTING** (taxas medidas) — modelo
+    para a Reborn AI gerar patterns; PLAY MODE + SCALE por pattern.
+22. **LAST STEP + shuffle por voz + sub-step** (909/808/707) — o
+    sequenciador precisa crescer (comprimento por voz, polirritmia).
+23. **TUNE/DECAY/PAN/GAIN por voz no 808** (11 vozes) — o hardware não
+    tinha; é função do plugin, decidir se entra no "modo plugin".
+24. **RE-201 multi-tap no Delay** (3 cabeçotes 0.5/1.0/1.5, 12 modos,
+    filtro na realimentação, mola) — o Delay do rack vira eco de fita.
+25. **TR-707 como máquina nova** (primeira PCM; precisa de motor de
+    amostras ou reaproveitar o sampler + amostras próprias) — frente
+    própria, depois da suíte VST3.
 
 ## 9. O que NÃO fazer
 

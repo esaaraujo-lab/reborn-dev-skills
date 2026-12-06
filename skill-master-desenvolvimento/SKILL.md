@@ -26,6 +26,13 @@
 - **reborn-bitcrusher-meters** — `custom-skills/reborn-bitcrusher-meters/SKILL.md` — bitcrusher F38-BCSH + medidores com CLIP (chunk `BCSH` v1). Usar: para trabalho no Master Rack.
 - **reborn-sampler-kit** — `custom-skills/reborn-sampler-kit/SKILL.md` — sampler 3-M4T1C + kit padrão de 11 lanes (chunk `SMPL` v1). Usar: para trabalho no sampler ou no kit.
 - **manuais-roland** — `custom-skills/manuais-roland/SKILL.md` — manuais Roland (hardware TR-909/TR-808/TB-303 + plugins Roland Cloud) como referência viva: tabelas por máquina, comparação com o código e correções priorizadas; migração `.RBS`→MIDI. Usar: para corrigir uma máquina contra o original documentado.
+- **plugin-tr-909** — `custom-skills/plugin-tr-909/SKILL.md` (+ `SKIN.md`) — TR-909 Software (v1.1.3, motor TR-8S): parâmetros, patches, samples, estilos, ritmos, MIDI, flam em ms, COMP/BOOST por voz, LAST STEP/shuffle por voz; skin ramificada. Usar: para trabalho na 909 contra o plugin.
+- **plugin-tr-808** — `custom-skills/plugin-tr-808/SKILL.md` (+ `SKIN.md`) — TR-808 Software: parâmetros, patches, samples, estilos, ritmos, MIDI, TUNE/DECAY/PAN/GAIN por voz, COMP por voz e por kit; skin ramificada. Usar: para trabalho na 808 contra o plugin.
+- **plugin-tb-303** — `custom-skills/plugin-tb-303/SKILL.md` (+ `SKIN.md`) — TB-303 Software Bass Line: parâmetros, patches, samples, estilos, ritmos, MIDI, RANDOMIZE GENERATE/MODIFY, CONDITION/DRIVE/DELAY; skin ramificada. Usar: para trabalho na 303 contra o plugin e como modelo da Reborn AI.
+- **plugin-tr-707** — `custom-skills/plugin-tr-707/SKILL.md` (+ `SKIN.md`) — TR-707 Software: parâmetros, patches, samples, estilos, ritmos, MIDI, primeira máquina PCM (8 variações A–H, last step por instrumento); skin ramificada. Usar: para trazer a 707 como máquina nova.
+- **plugin-re-201** — `custom-skills/plugin-re-201/SKILL.md` (+ `SKIN.md`) — RE-201 Space Echo: parâmetros, patches, estilos, modos, multi-tap (3 cabeçotes, 12 modos), filtro na realimentação, mola, sync por nota; skin ramificada. Usar: para o eco de fita no rack de efeitos.
+- **plugin-jv-1080** — `custom-skills/plugin-jv-1080/SKILL.md` (+ `SKIN.md`) — JV-1080 Software: parâmetros, patches (512 decodificados), samples (1.083 ondas), estilos, ritmos, arquitetura 4 tons, 79 MFX, kit rítmico por tecla; skin ramificada. Usar: para timbres da Reborn AI e modelo do kit rítmico.
+- **plugin-jupiter-8** — `custom-skills/plugin-jupiter-8/SKILL.md` (+ `SKIN.md`) — JUPITER-8 Software: parâmetros, patches, estilos, ritmos, arquitetura (877 params), CONDITION + CIRCUIT MOD, arpejador + sequenciador; skin ramificada. Usar: para timbres da Reborn AI e instrumento futuro.
 
 ## 3 — QC e processo
 
