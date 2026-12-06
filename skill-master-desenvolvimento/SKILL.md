@@ -29,5 +29,6 @@
 ## 3 — QC e processo
 
 - **qc-reborn-338** — `custom-skills/qc-reborn-338/SKILL.md` — **certifica que uma tarefa terminada está de acordo com o roadmap e o plano, antes de ser reportada como pronta**. Usar: SEMPRE que terminar uma tarefa.
+- **pedidos-admin** — `custom-skills/pedidos-admin/SKILL.md` — todos os pedidos do Elton desde 03/12/2026, por tema, com citação original + versão canônica para LLMs + status com evidência. Usar: antes de afirmar o status de qualquer pedido.
 - **Plano sequencial** — `~/workspace/src/OpenRB-338/memory/plano-sequencial.md` — loop criar → iterar → corrigir → iterar → deploy → próximo, e a ordem das frentes. Usar: para saber o que está em andamento e o que vem a seguir.
 - **Análise de forks** — `~/workspace/research_notes/forks-openrb-338-20261205/report.md` — 42 forks, 20 itens P0/P1/P2 (05/12 13:12) + atualização 06/12 00:15 (F38, ORB web, repos não-forks). Usar: para buscar o que trazer dos forks.
