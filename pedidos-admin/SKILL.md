@@ -4,9 +4,9 @@
 
 **Como ler:** cada pedido tem a **citação original** dele (voz, com garble) e a **versão canônica** — a mesma ordem reescrita sem ambiguidade, com objetivo + escopo + critério de aceite. Um agente LLM/MCP que ler SÓ a versão canônica tem que executar sem adivinhar nada. Nada aqui muda o sentido do pedido — só clarifica. Quando não dá para clarificar sem adivinhar, o item está marcado **AMBÍGUO** e só a citação original vale (ver § Não interpretado).
 
-**Status:** `CONCLUÍDO` (com evidência: commit/merge/live) · `EM ANDAMENTO` (frente ativa) · `PENDENTE` (na fila, sem frente ativa) · `AGUARDANDO ELE` (Decide — precisa da decisão dele) · `SUPERADO/CANCELADO` (substituído por ordem posterior — diz por qual). Nada marcado como concluído sem evidência. Fonte de verdade de status: `~/workspace/src/OpenRB-338/memory/plano-sequencial.md` + `memory/state.md` + `~/MEMORY.md` + git log do main (HEAD `90d7d66`, 06/12/2026 12:04).
+**Status:** `CONCLUÍDO` (com evidência: commit/merge/live) · `EM ANDAMENTO` (frente ativa) · `PENDENTE` (na fila, sem frente ativa) · `AGUARDANDO ELE` (Decide — precisa da decisão dele). Nada marcado como concluído sem evidência. Fonte de verdade de status: `~/workspace/src/OpenRB-338/memory/plano-sequencial.md` + `memory/state.md` + `~/MEMORY.md` + git log do main (HEAD `90d7d66`, 06/12/2026 12:04).
 
-**Resumo:** 151 pedidos catalogados — 107 CONCLUÍDO · 24 EM ANDAMENTO · 10 PENDENTE · 1 AGUARDANDO ELE · 9 SUPERADO/CANCELADO. + 6 mensagens não interpretadas + 2 mensagens de MiMi fora do escopo (ver fim do arquivo).
+**Resumo:** 142 pedidos catalogados — 107 CONCLUÍDO · 24 EM ANDAMENTO · 10 PENDENTE · 1 AGUARDANDO ELE. + 6 mensagens não interpretadas + 2 mensagens de MiMi fora do escopo (ver fim do arquivo). Os 9 pedidos superados/cancelados foram removidos desta skill em 06/12/2026 por ordem dele; o histórico está preservado no git (commit `9ff9dad`).
 
 **Atualizar:** quando um status mudar, atualizar ESTE arquivo e commitar no repo `esaaraujo-lab/reborn-dev-skills`. Não duplicar planos inteiros aqui — referenciar (`plano-sequencial.md`, skill, branch, commit).
 
@@ -65,20 +65,10 @@ O Elton dita por voz; o texto sai truncado. Expansões usadas nas versões canô
 
 ## 2 — Skins e visual
 
-### R-009 — Skin nova exatamente como o mockup (rack horizontal em cima) — SUPERADO/CANCELADO — 03/12 17:58
-- **Ele disse:** "Gostei desse. Tá aprovado, começa a criar a skin, exatamente assim. Desse jeito se você consegue criar esse mockup, extraído do mockup a tela exatamente como o mockup..." + "Rack em cima, na horizontal".
-- **Versão canônica:** Objetivo (original): criar a skin exatamente como o mockup aprovado, com o rack de efeitos na horizontal em cima. Escopo original: tela real igual ao mockup. Aceite original: tela real idêntica ao mockup, com rótulos corretos e tudo funcionando.
-- **Evidência:** SUPERADO pela ordem de 04/12 21:24 ("Clone a 303 do ORB") — o visual do mockup foi abandonado; a parte "rack em cima na horizontal" foi CONCLUÍDA separadamente (R-041, Módulo 5 no main).
-
 ### R-010 — Clássica e moderna: moderna original vira clássica, nova vira moderna — CONCLUÍDO — 03/12 19:40–19:46
 - **Ele disse:** "A moderna da build original será a clássica" + "A atual moderna terá a mesma padrão horizontal... Só muda o nome. E a nova clássica não terá o sampler" + "Correto, e ambas devem ter a opção modular de ADC mais instrumentos e a moderna é a nova skin com novo layout".
 - **Versão canônica:** Objetivo: definir as duas skins. Escopo: (a) a skin moderna da build original passa a se chamar clássica, mantém o padrão horizontal e NÃO tem a fileira do sampler; (b) a interface nova passa a se chamar moderna, com layout novo e sampler; (c) as duas têm a opção modular de adicionar instrumentos. Aceite: `?skin=classic` mostra o visual original sem sampler; `?skin=modern` mostra a interface nova com sampler.
 - **Evidência:** implementado (`Theme::default()` = Modern; classic sem sampler). A ideia intermediária "remover a clássica da build" (19:40) foi SUPERADA por esta decisão final (19:42–19:46). Nota: "adicionar instrumentos" foi depois SUPERADO pelo rack fixo (R-038).
-
-### R-011 — Web exatamente como o mockup, sem os erros da IA — SUPERADO/CANCELADO — 03/12 19:31
-- **Ele disse:** "Na Web entra exatamente como o mockup...".
-- **Versão canônica:** Objetivo (original): a web ficar exatamente como o mockup (layout, ordem, cores, estilo), corrigindo só os erros da imagem (segunda 303 embaralhada, 909 virando segunda 808). Aceite original: web idêntica ao mockup.
-- **Evidência:** SUPERADO pela ordem de 04/12 21:24 (clonar o ORB) — o mockup foi abandonado como referência visual.
 
 ### R-012 — 303, 808 e 909 preencherem a vertical — CONCLUÍDO — 03/12 19:57
 - **Ele disse:** "Fanta ajustar os 303 para preencher a vertical" + "E a 808 e 909 também..." + "E os instrumentos, agora não tá ocupado toda vertical. Já ajusta isso na web".
@@ -140,11 +130,6 @@ O Elton dita por voz; o texto sai truncado. Expansões usadas nas versões canô
 - **Versão canônica:** Objetivo: fixar o visual de cada máquina. Escopo: 303 moderna = projeto original + melhorias dos forks; 808 em preto (black), sem a tela dos mods; 909 = padrão original Roland (creme + laranja); sampler = padrão 909 com as nossas cores; rack de efeitos superior no nosso padrão; PATTERN + mixer lateral direito no padrão da skin moderna original, com as funções do ORB; incluir as funções de MIDI pedidas de madrugada. Aceite: cada máquina no ar com o seu padrão; MIDI incluído.
 - **Evidência:** todos os padrões no main e ao vivo: 303 `0d7d8ea`+`260b241`; 808 `197b566`+`4425be0`+`5bf57c5`; 909 `197b566`+`090e2b8`; sampler `2c919a1`+`fc6d30c`+`090e2b8`+`8403a3e`; MIDI `ad157d5`.
 
-### R-024 — 808 estilo Acid — SUPERADO/CANCELADO — 05/12 16:26
-- **Ele disse:** "Quero a 808 assim" (vendo a 808 do Acid-Recall) + "Não assim com o painel".
-- **Versão canônica:** Objetivo (original): a 808 com o visual do Acid-Recall (preto/vermelho/steps coloridos), sem o painel/placa. Aceite original: 808 no ar com o visual Acid sem placa.
-- **Evidência:** SUPERADO 2 minutos depois pela correção de 16:28 (R-025) — o visual Acid foi cancelado; vale a 808 "igual à nossa".
-
 ### R-025 — 808 final: igual à nossa, MIX à direita, sem os FX do rack superior — CONCLUÍDO — 05/12 16:28
 - **Ele disse:** "Mar igual ao nosso só com o Mixer do lado direito, sem os efeitos que já tem no rack superior".
 - **Versão canônica:** Objetivo: a 808 ficar igual à nossa (clone ORB, painel industrial), com a coluna MIX à direita, sem os módulos de FX por fileira (PCF/DELAY/DIST/COMP), porque esses efeitos já existem no rack superior; sem placa (nem Pitch Black, nem ReBirth). Escopo: fileira da 808. Aceite: 808 no ar com PATTERN à esquerda + painel + MIX à direita (só PAN, fader LEVEL, EQ HI/MID/LO, LEDs solo/medidor, sem botão "C"); sem DELAY/DIST/PCF/COMP na fileira; sem placa.
@@ -169,21 +154,6 @@ O Elton dita por voz; o texto sai truncado. Expansões usadas nas versões canô
 - **Ele disse:** "E ficou espaços vazios. O sampler tá ainda no modelo antigo, deve ser a cópia fiel com os botões vc não removeu os efeitos do lado direito e esquerdo os paterns ficam no painel direito e todo deve ter um visual interligados e consistente" + "Lance o agente que revisa o layout e compara com os layouts dos dois para corrigir".
 - **Versão canônica:** Objetivo: refazer o sampler como cópia fiel da 909, com os botões, sem os painéis de efeitos laterais (S·DLY à esquerda, S·PCF à direita), com visual interligado e consistente com o resto do rack. Escopo: fileira do sampler; lançar um agente de revisão de layout comparando com os dois layouts (ORB e nosso). Aceite: sampler no ar como cópia fiel da 909 (PATTERN + painel + MIX), sem flancos de efeitos, visual consistente.
 - **Evidência:** merge `090e2b8` (06/12 03:59); ao vivo OK 04:05 (sampler PATTERN + MIX sem DELAY/PCF, sem S·DLY/S·PCF). Nota: o trecho "os paterns ficam no painel direito" é AMBÍGUO frente à ordem de 04/12 (PATTERN na coluna esquerda de cada fileira, inclusive o sampler) — registrado como Decide em aberto (ver § Decides); o layout manteve PATTERN à esquerda.
-
-### R-030 — Mockups 3D no Pillow (knobs/painéis realistas, preview, ultra 8k) — SUPERADO/CANCELADO — 04/12 18:36–20:28
-- **Ele disse:** "Me mostra o pacote de imagens do 303 monte com o que já tem... Numa só imagem" + "Gere as imagens por instrumento em ultra 8k para melhor visualização" + "Gera um Knob realista em 3d da 303. Um painel frontal realista da 303" + "Criar aqui com o Muse o preview e comparar com o mockup" + "Manda para o pillow para vc montar os moxkups 3d corrigidos".
-- **Versão canônica:** Objetivo (original): gerar no Pillow mockups 3D realistas (knobs, painéis, packs por instrumento, ultra 8k) para visualizar e corrigir antes de implementar. Aceite original: imagens realistas por instrumento para comparar com o mockup.
-- **Evidência:** SUPERADO pela ordem de 04/12 21:24 ("Essa interface ficou horrível. Clone a 303 do ORB") — o Pillow foi abandonado; a UI real é vetor Rust (`orb-ui-art`), não imagem.
-
-### R-031 — Skin da 303 diferente do aprovado / corrige pelo mockup — SUPERADO/CANCELADO — 04/12 16:59–17:05
-- **Ele disse:** "Note que a skin da 303 está diferente do que aprovamos" + "Corrige a 303 pelo mockup".
-- **Versão canônica:** Objetivo (original): corrigir a 303 para ficar igual ao mockup aprovado. Aceite original: 303 igual ao mockup.
-- **Evidência:** SUPERADO pelo clone ORB (R-018) — o mockup foi abandonado como referência.
-
-### R-032 — Todas as máquinas com as skins dos mockups v2 — SUPERADO/CANCELADO — 04/12 17:04
-- **Ele disse:** "Todos as máquinas deve ter essas skins" (sobre as imagens v2 enviadas).
-- **Versão canônica:** Objetivo (original): aplicar as skins dos mockups v2 em todas as máquinas. Aceite original: todas as máquinas com as skins v2.
-- **Evidência:** SUPERADO pelo clone ORB (R-018) — os mockups v2 foram abandonados.
 
 ### R-033 — Criar skill de QC — CONCLUÍDO — 04/12 08:29
 - **Ele disse:** "E um outro agente na frente do rebirn web. Você esqueceu de colocar a logo lá no app hj vc substituiu o nome mas na logo dele quero a placa do Reborn 338 que já aprovamos no QC. Crie uma skill de QC para certificar que todas as etapas estão de acordo com o roadmao e o plano de implantação, e usar sempre que terminar uma tarefa".
@@ -247,11 +217,6 @@ O Elton dita por voz; o texto sai truncado. Expansões usadas nas versões canô
 - **Versão canônica:** Objetivo: limpar os arquivos antigos da release, deixando só a última build de cada sistema. Escopo: release `standalone-latest` (Windows, Mac Intel, Mac ARM). Aceite: só 3 arquivos na release, um por sistema, da build mais recente.
 - **Evidência:** limpeza feita na época (118 arquivos removidos, ficaram 3). Nota: a limpeza automática no workflow foi oferecida, não ordenada — não implementada.
 
-### R-045 — PCF/delay originais do sampler (deslizadores, botões certos, alinhado) — SUPERADO/CANCELADO — 03/12 16:55
-- **Ele disse:** "Alem da modularização, preciso que corrija os tamanhos dos efeitos do SAMPLER 3-M4T1C, quero que seja usado o pcf original e o delay original e não esse com botoes trocado, O PCF possui deslisadores e nao botão e o Delay ta com botoes errados, vc mesmo pode ver e deve estar alinhado".
-- **Versão canônica:** Objetivo (original): corrigir os efeitos do sampler para cópias fiéis dos originais (PCF 82×111 com 4 deslizadores; delay 82×93 com chave triplet e só 2 botões), alinhados. Aceite original: placas fiéis e alinhadas.
-- **Evidência:** SUPERADO pelo rework do sampler (merge `2c919a1`) e pela ordem de 05/12 13:39 (R-054: sampler SEM delay e SEM PCF; efeitos vivem no MIX e no rack superior).
-
 ### R-046 — Lado esquerdo seguir a largura dos patterns — CONCLUÍDO — 03/12 16:57
 - **Ele disse:** "o do lado esquero deve seguir o padrão de largura dos paterns".
 - **Versão canônica:** Objetivo: a coluna da esquerda seguir a largura das colunas de pattern (70 px), não a da coluna de efeitos (82 px). Escopo: layout do rack. Aceite: coluna esquerda alinhada com as seções de pattern, sem passar da coluna.
@@ -283,11 +248,6 @@ O Elton dita por voz; o texto sai truncado. Expansões usadas nas versões canô
 - **Ele disse:** "Mas eu pedi que o sampler fosse o clone do 909, pegasse toda a extensão do rack, ter o Mixer na faixa.. Você também não xxkounou o 808 e 0 909 do Orb como pedi".
 - **Versão canônica:** Objetivo: o sampler ser o clone da 909, ocupando toda a extensão do rack, com a coluna Mixer na faixa. Escopo: fileira do sampler (PATTERN + painel + MIX, largura total). Aceite: sampler no ar ocupando toda a largura do rack, com MIX à direita.
 - **Evidência:** merges `fc6d30c` (sampler MIX) + `090e2b8` (layout); ao vivo OK 04:05.
-
-### R-052 — Sampler 909 com janela de wave manipulável — SUPERADO/CANCELADO — 05/12 12:53
-- **Ele disse:** "O sampler deve ser o 909 talvez com um janela mostrando a wave que pode manipular o sample é um clone com mais funções, deve ter o controle de patern igual o 909 padrão. Com a diferença que posso ADC simples em cada botão. BD SD e demais".
-- **Versão canônica:** Objetivo (original): sampler como clone da 909 COM uma janela mostrando a waveform do sample, manipulável, + controle de pattern igual ao da 909 + carregar samples em cada botão (BD, SD...). Aceite original: sampler 909 com janela de wave.
-- **Evidência:** SUPERADO pela ordem de 05/12 14:56 (R-053: SEM janela de wave — "se não não cabe os botões").
 
 ### R-053 — Sampler sem janela de wave — CONCLUÍDO — 05/12 14:56
 - **Ele disse:** "O Sampler não precisa da janela de Wave pq se não não cabe os botões".
@@ -509,11 +469,6 @@ O Elton dita por voz; o texto sai truncado. Expansões usadas nas versões canô
 - **Ele disse:** "Ade o apk pra eu testar".
 - **Versão canônica:** Objetivo: receber o APK para testar no celular. Escopo: APK online. Aceite: APK entregue e instalado por ele.
 - **Evidência:** APK entregue; "O APK funcionou" (04/12 17:49).
-
-### R-096 — APK com skin no APK e motor no website via API? — SUPERADO/CANCELADO — 04/12 17:55
-- **Ele disse:** "E o que você acha de criarmos o APK com a skin nonapk e o motor no website? Via api? Qual a sua sugestão".
-- **Versão canônica:** Objetivo (original): avaliar APK com só a skin no celular e o motor no website, via API. Aceite original: decisão (fazer ou não).
-- **Evidência:** SUPERADO — Elton rejeitou a ideia (latência 50–300 ms mata o áudio em tempo real; o APK de ~255 KB é só a casca WebView). Decisão: embutir o motor no APK (R-097).
 
 ### R-097 — Embutir o motor no APK + lançar no site (só GH) as duas versões — EM ANDAMENTO — 04/12 17:59–18:00
 - **Ele disse:** "Embute o motor no APK" + "E lança no site só gh as duas versões".
