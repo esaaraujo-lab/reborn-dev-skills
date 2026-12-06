@@ -6,7 +6,7 @@
 
 **Status:** `CONCLUÍDO` (com evidência: commit/merge/live) · `EM ANDAMENTO` (frente ativa) · `PENDENTE` (na fila, sem frente ativa) · `AGUARDANDO ELE` (Decide — precisa da decisão dele). Nada marcado como concluído sem evidência. Fonte de verdade de status: `~/workspace/src/OpenRB-338/memory/plano-sequencial.md` + `memory/state.md` + `~/MEMORY.md` + git log do main (HEAD `90d7d66`, 06/12/2026 12:04).
 
-**Resumo:** 142 pedidos catalogados — 107 CONCLUÍDO · 24 EM ANDAMENTO · 10 PENDENTE · 1 AGUARDANDO ELE. + 6 mensagens não interpretadas + 2 mensagens de MiMi fora do escopo (ver fim do arquivo). Os 9 pedidos superados/cancelados foram removidos desta skill em 06/12/2026 por ordem dele; o histórico está preservado no git (commit `9ff9dad`).
+**Resumo:** 142 pedidos catalogados — 108 CONCLUÍDO · 24 EM ANDAMENTO · 10 PENDENTE. Nenhum pedido aguardando ele no momento. + 6 mensagens não interpretadas + 2 mensagens de MiMi fora do escopo (ver fim do arquivo). Os 9 pedidos superados/cancelados foram removidos desta skill em 06/12/2026 por ordem dele; o histórico está preservado no git (commit `9ff9dad`).
 
 **Atualizar:** quando um status mudar, atualizar ESTE arquivo e commitar no repo `esaaraujo-lab/reborn-dev-skills`. Não duplicar planos inteiros aqui — referenciar (`plano-sequencial.md`, skill, branch, commit).
 
@@ -438,10 +438,10 @@ O Elton dita por voz; o texto sai truncado. Expansões usadas nas versões canô
 - **Versão canônica:** Objetivo: criar as skills de upgrades com as funções novas pedidas, incluindo as skills de VST3 e da modularização do VST3 conforme a spec de 12:32. Escopo: skills em português, só fatos verificados; registrar no master. Aceite: skills criadas, registradas e commitadas no repo de dev-skills.
 - **Evidência:** skill `reborn-vst3-suite` criada; plano da suíte atualizado; commit `e6b6815` no repo `esaaraujo-lab/reborn-dev-skills`; master com 33 skills.
 
-### R-090 — Upstream PR #8 (vst instruments) — AGUARDANDO ELE — 04/12 11:21
+### R-090 — Upstream PR #8 (vst instruments) — CONCLUÍDO — 04/12 11:21
 - **Ele disse:** "vst instruments https://github.com/pingw33n/OpenRB-338/pull/8/changes/31f4aa3366fd4a70d1c123fcf390e221ea022e1f".
-- **Versão canônica:** Objetivo: decidir o que fazer com o PR #8 do upstream ("vst instruments"). Escopo: portar o instrumento VST3 do PR ou só comparar com o nosso — decisão dele, sem resposta até agora. Aceite: decisão registrada (portar ou comparar) e executada.
-- **Evidência:** PR enviado por ele em 04/12 11:21; pergunta feita e sem resposta (Decide aberto; ver § Decides).
+- **Versão canônica:** Objetivo: decidir o que fazer com o PR #8 do upstream ("vst instruments"). Escopo: portar o instrumento VST3 do PR ou só comparar com o nosso. Aceite: decisão registrada (portar ou comparar) e executada.
+- **Evidência:** DECIDIDO em 06/12 13:27 — "Só comparar, não portar". PR verificado aberto (97 arquivos, +26.842/−58, atualizado 12/11): crate novo `orb-vst`, nih-plug vendado, clock/MIDI do host, painel como UI, parâmetros automatizáveis, música salva no projeto da DAW; sem MIDI preciso por sample e sem testes. Comparação com o nosso `orb-plugin`/suíte em andamento (frente lançada 13:27, nota em `memory/vst-pr8-comparacao.md`, branch `docs/pr8-comparacao`); nada do PR será portado.
 
 ## 7 — Standalone, instaladores e mobile
 
