@@ -3,6 +3,7 @@
 **Mapa das skills de desenvolvimento (código, deploy, docs, QC, história) — 1 linha por skill: o que cobre, caminho, quando usar. Ler este arquivo primeiro quando o trabalho for mexer no código do Reborn; depois, só a skill do que vai fazer.**
 
 - Criado em 05/12/2026, por ordem do Elton — junto com o master do Reborn (`skill-master-reborn`), que aponta para cá.
+- **Regra de Ouro (Elton, 06/12/2026):** todo aprendizado, descoberta, decisão ou procedimento novo vira skill (ou entra numa skill existente) no ramo certo — nada aprendido fica só no chat ou enterrado numa nota.
 - **Regra de manutenção:** quando uma skill de dev mudar, atualizar a linha dela aqui.
 
 ## 1 — Os codebases (o que cada um tem)
@@ -33,6 +34,10 @@
 - **plugin-re-201** — `custom-skills/plugin-re-201/SKILL.md` (+ `SKIN.md`) — RE-201 Space Echo: parâmetros, patches, estilos, modos, multi-tap (3 cabeçotes, 12 modos), filtro na realimentação, mola, sync por nota; skin ramificada. Usar: para o eco de fita no rack de efeitos.
 - **plugin-jv-1080** — `custom-skills/plugin-jv-1080/SKILL.md` (+ `SKIN.md`) — JV-1080 Software: parâmetros, patches (512 decodificados), samples (1.083 ondas), estilos, ritmos, arquitetura 4 tons, 79 MFX, kit rítmico por tecla; skin ramificada. Usar: para timbres da Reborn AI e modelo do kit rítmico.
 - **plugin-jupiter-8** — `custom-skills/plugin-jupiter-8/SKILL.md` (+ `SKIN.md`) — JUPITER-8 Software: parâmetros, patches, estilos, ritmos, arquitetura (877 params), CONDITION + CIRCUIT MOD, arpejador + sequenciador; skin ramificada. Usar: para timbres da Reborn AI e instrumento futuro.
+- **reborn-dj-live** — `custom-skills/reborn-dj-live/SKILL.md` — **modo DJ LIVE** (dois decks, dois motores, sync de um toque, crossfader equal-power, pitch lateral, AUTO MIX, MIDI Learn, BCD3000/BCD2000 com navegação de instrumentos, mapas MIDI de 50 controladoras, 17 projetos de DJ pesquisados). Usar: para trabalho no modo DJ.
+- **reborn-copiar-patterns** — `custom-skills/reborn-copiar-patterns/SKILL.md` — **copiar patterns de uma música RBS para outra** (File > Copy Patterns from Another Song...; pattern vs automação TRAK vs som ao vivo; Decides D-CP-1..6 aprovados; `Engine::copy_machine`, tag 38 `COPY_MACHINE`). Usar: para trabalho na cópia de patterns entre músicas.
+- **reborn-colecoes** — `custom-skills/reborn-colecoes/SKILL.md` — **mods e banco de RBS do Elton linkados** (`orb web-index --owner/--exclude-dir`, pasta 1999 excluída, Elton Matic primeiro, diagnóstico do `.rbs` rejeitado). Usar: para trabalho nas coleções (mods/músicas) ou no diagnóstico de `.rbs` que o app recusa.
+- **reborn-timbres** — `custom-skills/reborn-timbres/SKILL.md` — **timbres em projetos paralelos no GitHub** (6 repos: Open303 MIT, jc303, ReplicantTr8s, Vinegar303, mpc-vst-open303, Replicant303Android; catálogo de 81 timbres; Decides D-1/D-2/D-3 aprovados). Usar: para o motor fiel da 303 (RBR Fase 2) e bancos de fábrica.
 
 ## 3 — QC e processo
 

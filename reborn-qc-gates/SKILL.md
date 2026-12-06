@@ -37,6 +37,14 @@ CARGO_BUILD_JOBS=1 cargo test -p orb-ui --lib <alvo>  # suíte lib da UI é a qu
 - O supervisor NUNCA se auto-revisa. Antes de oferecer um merge, um **revisor independente (só leitura)** re-confere o branch contra a **ordem ORIGINAL do Elton (as palavras dele)**, COM EVIDÊNCIA, e devolve veredito merge/devolver com os defeitos (arquivo:linha).
 - Um agente nunca decide o que a tarefa não resolve — vira uma decisão proposta (`Decide`), não uma escolha dele.
 - Nada entra na integração sem revisor MERGE + QC APROVADO.
+- **QC valida com a skill de dev (Elton, 06/12/2026 16:53):** o QC
+  usa a `skill-master-desenvolvimento` como referência, além da
+  `qc-reborn-338` (build, testes, gates). O veredito tem que CITAR a
+  skill de dev — não basta a substância dos gates bater com a lista
+  dela. Observação de um revisor (06/12/2026, fix do foco): o QC citou
+  só a `qc-reborn-338`, sem menção à skill de dev — a substância estava
+  certa, mas a citação faltou; anotado no `state.md` como observação de
+  processo, não defeito.
 
 ## Regras de commit e merge
 

@@ -38,6 +38,35 @@ fila (best-of-three Fase 2, P0-7/P0-8). Branch
 - `lit_segments(peak)`: 0 abaixo de −60 dB, 10 a 0 dB (fórmula
   `ceil((db + 60) / 6)`, clamp 0..10).
 
+## Medidores do diálogo Master na web — a lição do wire (06/12/2026)
+
+- **Sintoma:** os medidores do diálogo Options > Master liam zero na
+  web (só na web — no desktop funcionavam).
+- **Causa:** o formato do worklet (`crates/orb-player/src/wire.rs`,
+  `write_snapshot`/`read_snapshot`) nunca carregou os três campos que
+  o item 8 acrescentou ao `Snapshot`: `crush_peak`, `master_peak` e
+  `channel_peak`. O `read_snapshot` preenche o resto com
+  `..Snapshot::default()`, então no web (remote player) os três ficam
+  sempre em zero: a seção Meters lia `s.master_peak` /
+  `s.channel_peak` zerados (`master_window.rs:105,162-199`) e o LED
+  CRUSH lia `s.crush_peak` zerado (`master_window.rs:104`). Os
+  medidores MASTER do topo funcionavam porque usam
+  `master_meters`/`channel_meters` (bytes u8), que o wire já transmitia.
+- **Fix (`wire.rs`, +45):** `write_reading`/`read_reading`
+  (peak/hold/clip) e os três campos no `write_snapshot`/`read_snapshot`,
+  na mesma ordem; o teste `snapshot_round_trip` agora usa valores
+  não-default nos três campos. Merge no main `52ac32d`,
+  **verificação ao vivo OK** (06/12/2026 17:39: os 6 acendem por
+  segmento, CLIP acende, CRUSH varia com o bitcrusher ligado).
+- **Regra que fica:** todo campo novo do `Snapshot` tem que viajar no
+  wire — o `read_snapshot` com `..Default::default()` esconde o campo
+  esquecido (ele vira zero em silêncio). O teste `snapshot_round_trip`
+  tem que usar valores não-default em TODOS os campos.
+- **Observação aberta:** na verificação ao vivo, L, R, 303-1, 303-2 e
+  909 ficaram cravados no topo da escala em todos os quadros (só a 808
+  variou) — pode ser o volume da música ou a escala do medidor; vale
+  olhar a calibração.
+
 ## Estado e gates (verificado 06/12/2026)
 
 - Gates na VM quieta (`CARGO_BUILD_JOBS=1`): fmt/check/wasm lib/clippy

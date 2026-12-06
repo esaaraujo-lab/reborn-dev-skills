@@ -40,6 +40,33 @@ Como a interface é desenhada. **Nada é recortado de mockup: tudo é vetor (SVG
 - Fundos industriais (gunmetal + malha + grade perfurada + rebites): 303 (`fundo-painel-303-industrial.svg`, EDIT STEP laranja), 808 e 909 (scripts em `~/workspace/tools/reborn-rack-pillow/`).
 - Regra: nada de SVG esticado; erros de rótulo da IA nos mockups NUNCA vão para a tela real.
 
+## Modo foco no mobile — a lição da margem (06/12/2026)
+
+- **Causa (06/12/2026):** o fit do foco (`crates/orb-ui/src/app.rs`,
+  `View::fit_size(area, ppp, layout.size)`) enchia a área de ponta a
+  ponta, sem margem. Medido no screenshot do Elton: fileira do sampler
+  592×115, borda direita em ~2052 px numa tela de 2048; o canvas começa
+  ~36 pontos dentro da borda esquerda (inset do viewport, recorte da
+  câmera em paisagem) — o módulo saía deslocado para a direita, com a
+  coluna MIX colada/cortada na borda. A página é inocente (canvas 100%,
+  viewport correto).
+- **Fix:** `FOCUS_MARGIN = 16.0` pontos (a margem de mesa do plugin,
+  `embed::MARGIN_X`) — o fit do foco é
+  `fit_size(area.shrink(FOCUS_MARGIN), ...)`; escala continua uniforme,
+  sem deformar. `interaction.rs: focus_center` atualizado para o mesmo
+  fit. Teste novo `crates/orb-ui/tests/focus_mobile.rs` (3 testes:
+  paisagem 914×411 e retrato 390×844 — módulo inteiro com mesa e o knob
+  EQ LO, o mais à direita, aceita arrasto no lugar calculado).
+- **Regra que fica:** toda visão em tela cheia (foco, DJ) nasce com
+  margem — o fit nunca encosta na borda. Branch `fix-focus-mobile`,
+  commit `a419ef2`, QC APROVADO, lib 246/0/1, 9 conhecidos idênticos à
+  base. **Merge no main `969f797`** (rebase sobre `2f8bd4d`, conflito
+  trivial de `state.md`, novo HEAD `fecab7c` + registro `969f797`;
+  Pages run `47704889635` concluído). Verificação ao vivo no celular
+  lançada (retrato e paisagem): dois toques na fileira — o módulo
+  inteiro cabe, com o EQ LO e o botão "C" da MIX visíveis e com mesa à
+  direita.
+
 ## Comandos
 
 ```sh

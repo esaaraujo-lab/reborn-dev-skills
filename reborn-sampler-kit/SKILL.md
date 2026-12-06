@@ -52,6 +52,37 @@ que toda música nova já traz carregado. Plano:
 - **Gap:** o plugin VST3 NÃO passa pelo `App::fresh()` — começa com o
   sampler vazio até a frente do VST3 ligar o kit lá (extensão do item 13).
 
+## LED MIX do sampler — a lição da polaridade (06/12/2026)
+
+- **Sintoma:** o sampler já inicia aberto com o kit padrão (certo),
+  mas o LED indicador dele mostrava desativado enquanto ele estava
+  ativo e tocando.
+- **Correção de local:** o LED apagado NÃO era o da coluna PATTERN
+  (`pattern_s3m.on`, aceso no screenshot) — era o activity da coluna
+  MIX (`mixs3m.activity`), o pontinho no topo da coluna MIX da fileira
+  do sampler.
+- **Causa:** `Panel::channel_active` (`crates/orb-ui/src/model.rs:1969`)
+  lia `toggle_on("mixer{c+1}.mute")` como "canal ligado" para todos os
+  canais. Para 1–4 isso é certo (o flag nasce ON e vem do byte
+  `enabled` do motor). Mas o sampler NÃO tem canal no mixer do `.rbs`
+  (só 4 canais): `mixer5.mute` é um flag de mute da UI — sem controle
+  no `layout.tsv`, nunca setado, sem fonte no motor — e o enable real do
+  bus é `sampler_enabled && !toggle_on("mixer5.mute")` (`app.rs:1338`).
+  `channel_active(4)` era sempre falso → LED sempre apagado. Pior: a
+  polaridade era invertida — pressionar o LED fazia flip de
+  `mixer5.mute`, o que no código antigo acenderia o LED com o bus
+  mutado.
+- **Fix (só `model.rs`):** canal 4 usa o enable real do bus
+  (`sampler_enabled && !toggle_on("mixer5.mute")`), mantendo o solo;
+  canais 0–3 intactos. Teste de regressão
+  `the_sampler_mix_activity_led_follows_the_sampler_bus`. Branch
+  `fix-sampler-led`, merge no main `e6f5ca4`, **verificação ao vivo OK**
+  (06/12/2026 18:03: LED MIX aceso com os outros, apaga com PATTERN
+  desligado, muta ao tocar).
+- **Regra que fica:** `mixerN.mute` tem duas polaridades sob o mesmo
+  nome — `mixer1-4.mute` = "canal ligado", `mixer5.mute` = "mutado".
+  Quem ler `channel_active` tem que saber disso.
+
 ## Onde está cada coisa
 
 - Kit: `crates/orb-ui/src/default_kit.rs`, `assets/samples/default-kit/`,

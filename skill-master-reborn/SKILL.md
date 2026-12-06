@@ -1,9 +1,10 @@
 # MASTER DO REBORN — mapa ramificado das skills do Reborn 338
 
-**Mapa das 42 skills do Reborn (16 `ia-*` + `qc-reborn-338` + 24 de desenvolvimento + master de desenvolvimento) — 1 linha por skill: o que cobre, caminho, quando usar. Ler este arquivo primeiro; depois, só a skill do que vai fazer.**
+**Mapa das 46 skills do Reborn (16 `ia-*` + `qc-reborn-338` + 28 de desenvolvimento + master de desenvolvimento) — 1 linha por skill: o que cobre, caminho, quando usar. Ler este arquivo primeiro; depois, só a skill do que vai fazer.**
 
 - Criado em 05/12/2026, por ordem do Elton — igual ao master da MiMi, mas só com as skills do Reborn, no chat do Reborn.
 - **NADA de MiMi roda aqui.** O master da MiMi vive em `~/workspace/custom-skills/skill-master/SKILL.md`.
+- **Regra de Ouro (Elton, 06/12/2026):** todo aprendizado, descoberta, decisão ou procedimento novo vira skill (ou entra numa skill existente) no ramo certo — nada aprendido fica só no chat ou enterrado numa nota. Toda skill nova ou alterada é espelhada no Drive e no GitHub.
 - **Hub da Reborn AI:** `ia-master` roteia qualquer pedido da Reborn AI para a sub-skill certa (por link ou por slug) e cria timbres novos. Este arquivo é o MAPA (o que existe, onde está, quando usar); o `ia-master` é o ROTEADOR.
 - **Regra de manutenção:** quando uma skill do Reborn mudar, atualizar a linha dela aqui.
 
@@ -48,9 +49,10 @@
 - **Rack modular** — `~/workspace/src/OpenRB-338/memory/t9-rack.md` + `memory/rack-interaction-plano.md` — rack, módulos, FX dedicado. Usar: para trabalho no rack.
 - **Funções do ORB** — `~/workspace/src/OpenRB-338/memory/orb-338x-features-plano.md` + `memory/orb-338x-features-plano-parte2.md` — GENERATE, LFO, LEDs, .rbsx e as 10 funções. Usar: para trazer funções do ORB-338X.
 - **Deploy** — `~/workspace/src/OpenRB-338/memory/deploy.md` — como o site é publicado (Pages, manual). Usar: para deployar.
+- **DJ LIVE** — `~/workspace/src/OpenRB-338/memory/dj-live-plano.md` + `memory/dj-live-midi-maps.md` + `memory/dj-live-bcd.md` — modo DJ (dois decks, sync de um toque, crossfader equal-power, AUTO MIX), mapas MIDI de 50 controladoras, BCD3000/BCD2000. Skill: `reborn-dj-live`. Usar: para trabalho no modo DJ.
 - **Samples (biblioteca)** — repo `esaaraujo-lab/reborn-338-samples`, `index.json` na raiz — 3.709 arquivos por estilo/tipo, sem nomes de pacotes. Usar: para buscar samples; o app lê o `index.json` em tempo de execução, sem novo deploy.
 
-## 6 — Desenvolvimento (skills criadas 05/12/2026 a partir dos repos, docs e scripts; +4 em 06/12/2026: suíte VST3, MIDI, bitcrusher/medidores, sampler/kit; +1 em 06/12/2026: pedidos-admin; +1 em 06/12/2026: manuais-roland; +7 em 06/12/2026: plugins Roland — uma skill + skin por plugin)
+## 6 — Desenvolvimento (skills criadas 05/12/2026 a partir dos repos, docs e scripts; +4 em 06/12/2026: suíte VST3, MIDI, bitcrusher/medidores, sampler/kit; +1 em 06/12/2026: pedidos-admin; +1 em 06/12/2026: manuais-roland; +7 em 06/12/2026: plugins Roland — uma skill + skin por plugin; +4 em 06/12/2026: DJ LIVE, copiar patterns, coleções, timbres)
 
 - **openrb-orb-acid** — `custom-skills/openrb-orb-acid/SKILL.md` — **mapa comparativo dos 4 codebases** (Reborn, upstream, ORB-338X, Acid-Recall): o que cada um tem, crates, as 10 funções do ORB, Graphite/medidores do Acid, quando usar cada um como referência. Usar: antes de buscar qualquer coisa num dos repos.
 - **reborn-deploy** — `custom-skills/reborn-deploy/SKILL.md` — build, empacotamento, release e deploy (scripts `build*.sh`, `package*.sh`, `qc.sh`, `validate-plugin.sh` + Actions `ci.yml`, `pages.yml`, `release.yml`, `standalone.yml`; Pages manual, release sempre DRAFT). Usar: para buildar, empacotar, validar o plugin ou deployar.
@@ -77,3 +79,7 @@
 - **plugin-jv-1080** — `custom-skills/plugin-jv-1080/SKILL.md` (+ `SKIN.md`) — **JV-1080 Software**: todos os parâmetros, patches (512 decodificados), samples (1.083 ondas), estilos, ritmos, arquitetura 4 tons × 142 params, 79 MFX, kit rítmico por tecla; skin ramificada para o Reborn. Usar: para timbres da Reborn AI e modelo do kit rítmico do sampler.
 - **plugin-jupiter-8** — `custom-skills/plugin-jupiter-8/SKILL.md` (+ `SKIN.md`) — **JUPITER-8 Software**: todos os parâmetros, patches, estilos, ritmos, arquitetura (877 params, 43 blocos), CONDITION + CIRCUIT MOD, arpejador + sequenciador; skin ramificada para o Reborn. Usar: para timbres da Reborn AI (receita Júpiter-8) e instrumento futuro.
 - **pedidos-admin** — `custom-skills/pedidos-admin/SKILL.md` — **todos os pedidos do Elton desde o início do chat Reborn, reorganizados por tema** (citação original + versão canônica clara para agentes MCP/LLMs + status com evidência). Usar: antes de afirmar que algo foi pedido, feito ou está pendente.
+- **reborn-dj-live** — `custom-skills/reborn-dj-live/SKILL.md` — **modo DJ LIVE** (dois decks, dois motores, sync de um toque, crossfader equal-power, pitch lateral, AUTO MIX, MIDI Learn, BCD3000/BCD2000 com navegação de instrumentos, mapas MIDI de 50 controladoras, 17 projetos de DJ pesquisados). Usar: para trabalho no modo DJ.
+- **reborn-copiar-patterns** — `custom-skills/reborn-copiar-patterns/SKILL.md` — **copiar patterns de uma música RBS para outra** (File > Copy Patterns from Another Song...; pattern vs automação TRAK vs som ao vivo; Decides D-CP-1..6 aprovados; `Engine::copy_machine`, tag 38 `COPY_MACHINE`). Usar: para trabalho na cópia de patterns entre músicas.
+- **reborn-colecoes** — `custom-skills/reborn-colecoes/SKILL.md` — **mods e banco de RBS do Elton linkados** (`orb web-index --owner/--exclude-dir`, pasta 1999 excluída, Elton Matic primeiro, diagnóstico do `.rbs` rejeitado). Usar: para trabalho nas coleções (mods/músicas) ou no diagnóstico de `.rbs` que o app recusa.
+- **reborn-timbres** — `custom-skills/reborn-timbres/SKILL.md` — **timbres em projetos paralelos no GitHub** (6 repos: Open303 MIT, jc303, ReplicantTr8s, Vinegar303, mpc-vst-open303, Replicant303Android; catálogo de 81 timbres; Decides D-1/D-2/D-3 aprovados). Usar: para o motor fiel da 303 (RBR Fase 2) e bancos de fábrica.
