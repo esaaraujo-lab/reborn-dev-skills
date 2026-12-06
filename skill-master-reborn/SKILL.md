@@ -1,6 +1,6 @@
 # MASTER DO REBORN — mapa ramificado das skills do Reborn 338
 
-**Mapa das 29 skills do Reborn (16 `ia-*` + `qc-reborn-338` + 11 de desenvolvimento + master de desenvolvimento) — 1 linha por skill: o que cobre, caminho, quando usar. Ler este arquivo primeiro; depois, só a skill do que vai fazer.**
+**Mapa das 33 skills do Reborn (16 `ia-*` + `qc-reborn-338` + 15 de desenvolvimento + master de desenvolvimento) — 1 linha por skill: o que cobre, caminho, quando usar. Ler este arquivo primeiro; depois, só a skill do que vai fazer.**
 
 - Criado em 05/12/2026, por ordem do Elton — igual ao master da MiMi, mas só com as skills do Reborn, no chat do Reborn.
 - **NADA de MiMi roda aqui.** O master da MiMi vive em `~/workspace/custom-skills/skill-master/SKILL.md`.
@@ -50,7 +50,7 @@
 - **Deploy** — `~/workspace/src/OpenRB-338/memory/deploy.md` — como o site é publicado (Pages, manual). Usar: para deployar.
 - **Samples (biblioteca)** — repo `esaaraujo-lab/reborn-338-samples`, `index.json` na raiz — 3.709 arquivos por estilo/tipo, sem nomes de pacotes. Usar: para buscar samples; o app lê o `index.json` em tempo de execução, sem novo deploy.
 
-## 6 — Desenvolvimento (skills criadas 05/12/2026 a partir dos repos, docs e scripts)
+## 6 — Desenvolvimento (skills criadas 05/12/2026 a partir dos repos, docs e scripts; +4 em 06/12/2026: suíte VST3, MIDI, bitcrusher/medidores, sampler/kit)
 
 - **openrb-orb-acid** — `custom-skills/openrb-orb-acid/SKILL.md` — **mapa comparativo dos 4 codebases** (Reborn, upstream, ORB-338X, Acid-Recall): o que cada um tem, crates, as 10 funções do ORB, Graphite/medidores do Acid, quando usar cada um como referência. Usar: antes de buscar qualquer coisa num dos repos.
 - **reborn-deploy** — `custom-skills/reborn-deploy/SKILL.md` — build, empacotamento, release e deploy (scripts `build*.sh`, `package*.sh`, `qc.sh`, `validate-plugin.sh` + Actions `ci.yml`, `pages.yml`, `release.yml`, `standalone.yml`; Pages manual, release sempre DRAFT). Usar: para buildar, empacotar, validar o plugin ou deployar.
@@ -64,3 +64,7 @@
 - **reborn-como-foi-feito** — `custom-skills/reborn-como-foi-feito/SKILL.md` — **COMO cada função foi desenvolvida** (o caminho da implementação): sampler, `.rbse`/`.rbsx`, skins, clones ORB, MIDI, rack, VST3, e as funções do ORB e do Acid, com arquivos e commits. Usar: para melhorar o nosso repo sabendo como cada mudança foi feita.
 - **reborn-codigo-master** — `custom-skills/reborn-codigo-master/SKILL.md` — **arquitetura completa do master + TODAS as branches**: crates e módulos, como se ligam, onde mora cada função, e a tabela das 40 branches. Usar: para achar rápido onde cada coisa mora e o que cada branch fez.
 - **skill-master-desenvolvimento** — `custom-skills/skill-master-desenvolvimento/SKILL.md` — **master de desenvolvimento**: mapa ramificado de todas as skills de dev (codebases, por área, QC/processo). Usar: quando o trabalho for mexer no código — ler este master primeiro.
+- **reborn-vst3-suite** — `custom-skills/reborn-vst3-suite/SKILL.md` — **a suíte de 5 plugins VST3** (rack completo + 303/808/909/sampler, um instalador): pergunta qual 303, racks dedicados interligados, fluxos MIDI (Converter para MIDI com automações, Import, arrastar), `.rbm` por instrumento, fases e `Decide`s. Usar: para trabalho na suíte VST3.
+- **reborn-midi** — `custom-skills/reborn-midi/SKILL.md` — **MIDI**: standalone (canais 1–5, Learn, slave clock — no main), conversão MIDI → patterns, editor de patterns MIDI (smart import, modo, partes), MIDI no plugin (note mode, Standard Mapping, clip/drag, 119 parâmetros). Usar: para trabalho de MIDI.
+- **reborn-bitcrusher-meters** — `custom-skills/reborn-bitcrusher-meters/SKILL.md` — **bitcrusher F38-BCSH + medidores com CLIP** (3 modos, RATE/BITS/MIX/LEVEL, chunk `BCSH` v1; 6× 10 segmentos, release 24 dB/s, hold 1 s, latch 3 s). Usar: para trabalho no Master Rack.
+- **reborn-sampler-kit** — `custom-skills/reborn-sampler-kit/SKILL.md` — **sampler 3-M4T1C + kit padrão de 11 lanes** (motor 909, LOAD por lane, chunk `SMPL` v1, kit embutido em `App::fresh()`). Usar: para trabalho no sampler ou no kit.

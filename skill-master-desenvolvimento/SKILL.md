@@ -18,6 +18,13 @@
 - **reborn-deploy** — `custom-skills/reborn-deploy/SKILL.md` — build, empacotamento, release e deploy (scripts `build*.sh`, `package*.sh`, `qc.sh`, `validate-plugin.sh` + Actions `ci.yml`, `pages.yml`, `release.yml`, `standalone.yml`; Pages manual, release sempre DRAFT). Usar: para buildar, empacotar, validar o plugin ou deployar.
 - **reborn-docs** — `custom-skills/reborn-docs/SKILL.md` — onde está cada doc (`docs/`, `memory/`, `AGENTS.md`, `ROADMAP.md`) e o fato de que **não existe manual do usuário dedicado**. Usar: para achar (ou escrever) documentação.
 - **reborn-qc-gates** — `custom-skills/reborn-qc-gates/SKILL.md` — gates (`qc.sh`, fmt pinado, clippy, corpus_golden), falhas conhecidas (9 + `frame_cost`), muro da VM, regra do revisor independente, regras de commit/merge. Usar: no fim de cada tarefa, antes de dizer que está pronta.
+- **reborn-github-actions** — `custom-skills/reborn-github-actions/SKILL.md` — os 4 workflows (`ci`, `pages`, `release`, `standalone`), triggers, deploys (Pages manual, rolling `standalone-latest`, release via tag sempre DRAFT), versão UTC, branch policy do `github-pages`, OOM do Windows. Usar: para deployar.
+- **reborn-mobile-android** — `custom-skills/reborn-mobile-android/SKILL.md` — APK híbrido v1.0.2 (`build-apk.sh` sem Gradle), online + offline pendente, repo Kyoaikun. Usar: para trabalho no APK Android.
+- **reborn-mobile-ios** — `custom-skills/reborn-mobile-ios/SKILL.md` — iOS/IPA: repo iPad 404, gap total (sem pipeline, sem código). Usar: para saber o que falta para existir IPA.
+- **reborn-vst3-suite** — `custom-skills/reborn-vst3-suite/SKILL.md` — a suíte de 5 plugins VST3 (pergunta qual 303, racks interligados, Converter para MIDI com automações). Usar: para trabalho na suíte VST3.
+- **reborn-midi** — `custom-skills/reborn-midi/SKILL.md` — MIDI no standalone, conversão MIDI → patterns, editor de patterns MIDI, MIDI no plugin. Usar: para trabalho de MIDI.
+- **reborn-bitcrusher-meters** — `custom-skills/reborn-bitcrusher-meters/SKILL.md` — bitcrusher F38-BCSH + medidores com CLIP (chunk `BCSH` v1). Usar: para trabalho no Master Rack.
+- **reborn-sampler-kit** — `custom-skills/reborn-sampler-kit/SKILL.md` — sampler 3-M4T1C + kit padrão de 11 lanes (chunk `SMPL` v1). Usar: para trabalho no sampler ou no kit.
 
 ## 3 — QC e processo
 
