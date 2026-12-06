@@ -1,0 +1,66 @@
+# MASTER DO REBORN — mapa ramificado das skills do Reborn 338
+
+**Mapa das 29 skills do Reborn (16 `ia-*` + `qc-reborn-338` + 11 de desenvolvimento + master de desenvolvimento) — 1 linha por skill: o que cobre, caminho, quando usar. Ler este arquivo primeiro; depois, só a skill do que vai fazer.**
+
+- Criado em 05/12/2026, por ordem do Elton — igual ao master da MiMi, mas só com as skills do Reborn, no chat do Reborn.
+- **NADA de MiMi roda aqui.** O master da MiMi vive em `~/workspace/custom-skills/skill-master/SKILL.md`.
+- **Hub da Reborn AI:** `ia-master` roteia qualquer pedido da Reborn AI para a sub-skill certa (por link ou por slug) e cria timbres novos. Este arquivo é o MAPA (o que existe, onde está, quando usar); o `ia-master` é o ROTEADOR.
+- **Regra de manutenção:** quando uma skill do Reborn mudar, atualizar a linha dela aqui.
+
+## 1 — Reborn AI: o motor (hub + núcleo)
+
+- **ia-master** — `custom-skills/ia-master/SKILL.md` — **hub/roteador da Reborn AI**; cria QUALQUER TIMBRE NOVO a partir das sub-skills. Usar: quando o pedido é "gera/monta" e você não sabe por qual skill começar.
+- **ia-patterns** — `custom-skills/ia-patterns/SKILL.md` — **motor de geração de patterns e MÚSICA COMPLETA** (303, 808, 909, sampler), offline-first. Usar: para gerar patterns ou a faixa inteira (patterns + arranjo).
+- **ia-arquitetura** — `custom-skills/ia-arquitetura/SKILL.md` — como a Reborn AI é hospedada, carregada e executada (skills no GitHub via jsDelivr, cache local offline, motor Python silencioso). Usar: para decidir onde/como o motor roda.
+- **ia-303-completa** — `custom-skills/ia-303-completa/SKILL.md` — tudo sobre a TB-303: síntese, sequenciador e notação musical. Usar: para o motor gerar e o usuário programar a 303.
+- **ia-estilos** — `custom-skills/ia-estilos/SKILL.md` — estilos de música eletrônica (BPM, baixo, bumbo, 303 por estilo). Usar: quando a geração precisa de um estilo (acid house, techno, deep house…).
+- **ia-manual-rebirth** — `custom-skills/ia-manual-rebirth/SKILL.md` — manual do ReBirth RB-338 original (Propellerhead, 1998). Usar: quando o comportamento original estiver em dúvida.
+- **ia-tb303-roland** — `custom-skills/ia-tb303-roland/SKILL.md` — TB-303 oficial da Roland (Roland Cloud, manual 2019). Usar: como referência do som/comportamento oficial da 303.
+
+## 2 — Reborn AI: synths (receitas de timbre na 303)
+
+- **ia-synth-303** — `custom-skills/ia-synth-303/SKILL.md` — a 303 reproduzindo ela mesma e suas variantes acid. Usar: para o timbre ácido de referência.
+- **ia-synth-analog-mono** — `custom-skills/ia-synth-analog-mono/SKILL.md` — receitas de synths analógicos mono na 303 (Minimoog, SH-101…). Usar: para reproduzir um baixo mono analógico na 303.
+- **ia-synth-analog-poly** — `custom-skills/ia-synth-analog-poly/SKILL.md` — receitas de synths analógicos polifônicos na 303 (Juno-106, Prophet-5…). Usar: para aproximar pad/brass poly com 1 voz.
+- **ia-synth-digital** — `custom-skills/ia-synth-digital/SKILL.md` — receitas de timbres digitais e FM na 303 (DX7, wavetable…). Usar: para reproduzir um timbre digital/FM na 303.
+
+## 3 — Reborn AI: entrada, saída e integrações
+
+- **ia-mp3-midi** — `custom-skills/ia-mp3-midi/SKILL.md` — MP3 → MIDI, remix e músicas inspiradas. Usar: para transcrever uma música e gerar patterns inspirados nela.
+- **ia-mcps** — `custom-skills/ia-mcps/SKILL.md` — MCPs integradas no motor de IA (motor como servidor e como cliente). Usar: para expor o motor por MCP ou ampliar o que ele alcança.
+- **ia-apis-opcionais** — `custom-skills/ia-apis-opcionais/SKILL.md` — APIs free opcionais (motor continua offline-first, sem chave). Usar: quando o usuário quiser ligar sugestões de API — chaves só no cofre, nunca em arquivo.
+- **ia-pattern-standalone** — `custom-skills/ia-pattern-standalone/SKILL.md` — gerador de patterns no app standalone (orb-ui + orb-player). Usar: para o botão "Gerar" no editor de pattern do standalone.
+- **ia-pattern-web** — `custom-skills/ia-pattern-web/SKILL.md` — gerador de patterns no app web (orb-web, wasm). Usar: para o botão "Gerar" no editor de pattern da web.
+
+## 4 — QC do Reborn
+
+- **qc-reborn-338** — `custom-skills/qc-reborn-338/SKILL.md` — **certifica que uma tarefa terminada está de acordo com o roadmap e o plano, antes de ser reportada como pronta**. Usar: SEMPRE que terminar uma tarefa — o agente roda antes de reportar "pronto", e o principal roda de novo antes de integrar.
+
+## 5 — Frentes do projeto (não são skills — docs do repo)
+
+- **Roadmap** — `~/workspace/src/OpenRB-338/ROADMAP.md` — fases e ordem do projeto. Usar: para saber o que vem antes/depois.
+- **Fila sequencial** — `~/workspace/src/OpenRB-338/memory/plano-sequencial.md` — loop criar → iterar → corrigir → iterar → deploy → próximo, e a ordem das frentes. Usar: para saber o que está em andamento e o que vem a seguir.
+- **Estado atual** — `~/workspace/src/OpenRB-338/memory/state.md` — estado, decisões e vermelhos conhecidos. Usar: antes de começar qualquer frente.
+- **Sampler 3-M4T1C** — `~/workspace/src/OpenRB-338/memory/sampler-909-plano.md` + `memory/t8-sampler.md` — sampler como máquina 909 (samples, LOAD por lane, chunk SMPL). Usar: para trabalho no sampler.
+- **MIDI** — `~/workspace/src/OpenRB-338/memory/state.md` + `memory/plano-sequencial.md` (fila) — MIDI standalone, conversão MIDI → patterns, editor de pattern MIDI. Usar: para trabalho de MIDI.
+- **VST** — `~/workspace/src/OpenRB-338/memory/vst3-plano.md` + `memory/vst-plugin-suite-plano.md` + `memory/vst3-host-pesquisa.md` + `memory/t10-daw.md` — host VST3, suíte de 5 plugins, DAW. Usar: para trabalho de VST/plugin.
+- **Skins e clones** — `~/workspace/src/OpenRB-338/memory/orb-303-clone-plano.md` + `memory/orb-808-909-clone-plano.md` + `memory/skin-topo-plano.md` — clones ORB 303/808/909, skins por máquina. Usar: para trabalho visual nas máquinas.
+- **Rack modular** — `~/workspace/src/OpenRB-338/memory/t9-rack.md` + `memory/rack-interaction-plano.md` — rack, módulos, FX dedicado. Usar: para trabalho no rack.
+- **Funções do ORB** — `~/workspace/src/OpenRB-338/memory/orb-338x-features-plano.md` + `memory/orb-338x-features-plano-parte2.md` — GENERATE, LFO, LEDs, .rbsx e as 10 funções. Usar: para trazer funções do ORB-338X.
+- **Deploy** — `~/workspace/src/OpenRB-338/memory/deploy.md` — como o site é publicado (Pages, manual). Usar: para deployar.
+- **Samples (biblioteca)** — repo `esaaraujo-lab/reborn-338-samples`, `index.json` na raiz — 3.709 arquivos por estilo/tipo, sem nomes de pacotes. Usar: para buscar samples; o app lê o `index.json` em tempo de execução, sem novo deploy.
+
+## 6 — Desenvolvimento (skills criadas 05/12/2026 a partir dos repos, docs e scripts)
+
+- **openrb-orb-acid** — `custom-skills/openrb-orb-acid/SKILL.md` — **mapa comparativo dos 4 codebases** (Reborn, upstream, ORB-338X, Acid-Recall): o que cada um tem, crates, as 10 funções do ORB, Graphite/medidores do Acid, quando usar cada um como referência. Usar: antes de buscar qualquer coisa num dos repos.
+- **reborn-deploy** — `custom-skills/reborn-deploy/SKILL.md` — build, empacotamento, release e deploy (scripts `build*.sh`, `package*.sh`, `qc.sh`, `validate-plugin.sh` + Actions `ci.yml`, `pages.yml`, `release.yml`, `standalone.yml`; Pages manual, release sempre DRAFT). Usar: para buildar, empacotar, validar o plugin ou deployar.
+- **reborn-github-actions** — `custom-skills/reborn-github-actions/SKILL.md` — os 4 workflows em detalhe (`ci.yml`, `pages.yml`, `release.yml`, `standalone.yml`): triggers de cada um, como deployar cada coisa (Pages manual, standalone rolling, release via tag sempre DRAFT), formato de versão (hora UTC), branch policy do environment `github-pages` (só `main`) e o OOM do Windows no rustc (fix na branch `standalone-windows-oom-fix`, fora do `main`). Usar: para mexer nos workflows ou deployar pelo Actions.
+- **reborn-mobile-android** — `custom-skills/reborn-mobile-android/SKILL.md` — APK Android: o nosso híbrido WebView v1.0.2 (`android/build-apk.sh`, sem Gradle, SDK `~/Android/Sdk`, build-tools 34.0.0, JDK 17) + o repo `Kyoaikun/openrb-338-android` (motor nativo via JNI, 2 runs em falha, APK nunca verificado). Usar: para buildar, instalar ou evoluir o APK.
+- **reborn-mobile-ios** — `custom-skills/reborn-mobile-ios/SKILL.md` — iOS/IPA: o repo indicado `tocolo/iOpenRB-338` está **404** (re-confirmado em 06/12/2026) e não existe nada de iOS no repo — documenta o gap e o que falta para existir um IPA (casca, build, assinatura, distribuição, validação). Usar: antes de qualquer trabalho de iOS.
+- **reborn-motor** — `custom-skills/reborn-motor/SKILL.md` — motor bit-exato (f64, sem FMA, ordem dos operandos), formatos `.rbs`/`.rbse`/`.rbsx`, corpus golden. Usar: para mexer no engine, nos formatos ou nos testes de compatibilidade.
+- **reborn-ui-arte** — `custom-skills/reborn-ui-arte/SKILL.md` — arte vetorial (`orb-ui-art`, `layout.tsv` 624×740, `panel.svg`, parts; nunca editar SVG à mão), geometria clonada do ORB, skins. Usar: para mexer no visual, nos painéis ou nos controles.
+- **reborn-docs** — `custom-skills/reborn-docs/SKILL.md` — onde está cada doc (`docs/`, `memory/`, `AGENTS.md`, `ROADMAP.md`) e o fato de que **não existe manual do usuário dedicado**. Usar: para achar (ou escrever) documentação.
+- **reborn-qc-gates** — `custom-skills/reborn-qc-gates/SKILL.md` — gates (`qc.sh`, fmt pinado, clippy, corpus_golden), falhas conhecidas (9 + `frame_cost`), muro da VM, regra do revisor independente, regras de commit/merge. Usar: no fim de cada tarefa, antes de dizer que está pronta.
+- **reborn-como-foi-feito** — `custom-skills/reborn-como-foi-feito/SKILL.md` — **COMO cada função foi desenvolvida** (o caminho da implementação): sampler, `.rbse`/`.rbsx`, skins, clones ORB, MIDI, rack, VST3, e as funções do ORB e do Acid, com arquivos e commits. Usar: para melhorar o nosso repo sabendo como cada mudança foi feita.
+- **reborn-codigo-master** — `custom-skills/reborn-codigo-master/SKILL.md` — **arquitetura completa do master + TODAS as branches**: crates e módulos, como se ligam, onde mora cada função, e a tabela das 40 branches. Usar: para achar rápido onde cada coisa mora e o que cada branch fez.
+- **skill-master-desenvolvimento** — `custom-skills/skill-master-desenvolvimento/SKILL.md` — **master de desenvolvimento**: mapa ramificado de todas as skills de dev (codebases, por área, QC/processo). Usar: quando o trabalho for mexer no código — ler este master primeiro.
