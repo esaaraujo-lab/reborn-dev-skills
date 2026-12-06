@@ -46,7 +46,8 @@ o `process` com o python do sistema falha). `.md` em
 | TR-909 tabela por voz (Tapechild) | `tr-909-tapechild.md` |
 | TB-303 accent sweep (Robin Whittle, 1999) | `tb-303-whittle-accent.md` |
 | TB-303 Software Bass Line — manual do plugin | `tb-303-roland-manual.md` |
-| TR-808 hardware — manual + Service Notes | PENDENTE (análise 808/303 em andamento; pasta `research_notes/tr-808-tb-303-analise/` criada, sem conteúdo) |
+| TR-808 hardware — Service Notes 1ª ed. (1981) + Owner's Manual (1980, via transcrição Simonklee) + Gazillion + Werner (BD/cymbal) + Tonalux + Tapechild | `tr-808-service-notes-txt.md`, `tr-808-simonklee-panel.md`, `tr-808-gazillion.md`, `tr-808-werner-cymbal.md`, `tr-808-tonalux-hihat.md`, `tr-808-tonalux-bassdrum.md`, `tr-808-tapechild-analog.md`, `tr-808-tapechild-808-vs-909.md` |
+| TB-303 hardware — Owner's Manual (1981) + Service Notes 1ª ed. (1982, 403 no conversor — lidas por fetch) + Whittle (accent/slide) + Stinchcombe (diode ladder) + Tools on Tap + Rephlex + Apparat | `tb-303-owners-manual.md`, `tb-303-whittle-accent.md`, `tb-303-whittle-slide.md`, `tb-303-stinchcombe-diode2.md`, `tb-303-timothy-diode.md`, `tb-303-rephlex.md`, `tb-303-apparat.md` |
 | TR-808 Software — manual do plugin (2018) | `tr-808-software-manual.md` |
 | TR-909 Software — manual do plugin (2018) | `tr-909-software-manual.md` |
 
@@ -98,43 +99,141 @@ o `process` com o python do sistema falha). `.md` em
 Choke CH→OH existe no 909 (multiplicador do OH em 0,996 quando o CH
 toca). O sampler usa o motor de passos do 909 — ver §4.
 
-## 3. TB-303 — accent, slide, filtro (hardware + plugin)
+## 3. TB-303 — o filtro NÃO é o do hardware; o accent não tem memória
 
-- **Dois envelopes (Whittle, 1999):** VEG (volume, decay fixo e longo)
-  e MEG (filtro, tempo variável pelo Decay; em nota acentuada o tempo é
-  curto e fixo, igual ao Decay no mínimo).
-- **Accent Sweep Circuit:** na nota acentuada, o MEG soma corrente ao
-  VCA (mais alto) **e** ao filtro (mais aberto), pelo pot de Accent — e
-  a resposta é uma curva suave ("Wow"), não angular. **Acentos repetidos
-  sobem mais alto** (o capacitor de 1 µF não descarrega entre eles) — é
-  o choro da 303.
-- **Env Mod nunca zera:** mesmo com o pot no mínimo, o MEG afeta o
-  filtro. **Slide:** a nota ligada não dispara o envelope de novo
-  (portamento; no motor: passo com slide pula o note-off).
-- **Pattern:** 16 passos `{note, slide, accent, up, down, rest}` com
-  flag de shuffle; defaults cutoff 20, resonance 90, envmod 20, decay
-  100, accent 64, saw (`crates/orb-engine/src/tb303.rs`).
-- **Plugin TB-303 Software Bass Line:** manual já convertido
-  (`tb-303-roland-manual.md`) — ACCENT/SLIDE, OCTAVE DOWN/UP, SHUFFLE,
-  SCALE, PLAY MODE, RANDOMIZE (GENERATE/MODIFY + UNDO), waveform
-  serra/quadrada, VOLUME, VCF TRIM, POSITION LOCK TO DAW, teclado de
-  preview. Lista de parâmetros e MIDI — ver a nota dos plugins
-  (`research_notes/roland-cloud-plugins/nota.md`).
+Análise completa em `research_notes/tr-808-tb-303-analise/tb-303.md`.
+Enquadramento: o motor é clone bit-exato do **ReBirth 2.01**, não do
+hardware — cada divergência abaixo é decisão do Elton (manter =
+fidelidade ao ReBirth; corrigir = fidelidade ao 303), nunca correção
+automática. As duas estruturais estão **travadas pelo corpus**.
 
-**No nosso código:** `crates/orb-engine/src/tb303.rs` — envelope de
-accent (`+0xCBC`), feedback do envelope de accent (`+0xCEC`), cutoff
-clamp, `live_note_on/off`. **Verificar:** se acentos repetidos sobem
-(como o capacitor do Accent Sweep) — medir no render antes de afirmar.
+**VCF — a maior divergência:** hardware = ladder de diodos de 4 polos
+(sem buffers entre estágios; polos espalhados ~25:1; H(s) =
+1/(s⁴+6,727s³+14,142s²+9,514s+1); capacitor do topo metade dos outros,
+C18 0,18 µF vs 0,33 µF; HP de ~150 Hz no feedback; limiar de oscilação
+k = 17, knob para em 17) — **um 303 de fábrica nunca auto-oscila**; ~14
+dB caem na primeira oitava acima do cutoff (o "18 dB" é aproximação);
+pico ressonante em ~8 Hz reforça os graves. Motor = passa-baixas
+ressonante de **2 polos** + pré-filtro de 1 polo + DC blocker, tabela
+FILT 8×1024×4 (`tb303.rs`, `tb303_filter()`), sem HP no feedback, sem
+pico de 8 Hz, sem teto k = 17. Caminho honesto para um "modo hardware":
+modelo Stinchcombe/Open303, não ladder de Moog.
 
-## 4. TR-808 + sampler 3-M4T1C — o que já se sabe
+**Accent — dois envelopes + varredura com memória:** VEG (volume, decay
+fixo longo) e MEG (filtro, 200 ms–2 s pelo Decay; **~200 ms fixos** no
+accent). Na nota acentuada o MEG soma ao VCA (rede 47 kΩ + 0,033 µF) e
+ao filtro via **Accent Sweep Circuit** (diodo + 47 kΩ + pot 100 kΩ +
+capacitor **1 µF**; carga ~147 ms, descarga ~100 ms; o pot é a segunda
+seção do pot de Resonance). Curva suave ("Wow"), e **acentos repetidos
+sobem mais alto** (o capacitor não descarrega entre eles). Motor: accent
+usa decay fixo curto (`ACC_DECAY` 0,99969) e soma ao ganho e ao cutoff —
+a estrutura existe, mas o `acc_env` é one-pole por bloco **sem memória
+entre notas: não empilha**. Env Mod nunca zera (`em = envmod*0,00299 +
+0,08`) — confere com o hardware. **Um envelope só no motor:** não há
+VEG nem contribuição do MEG ao VCA — o fim das notas, sobretudo
+acentuadas, morre mais cedo que no hardware. (Caveat: VEG do hardware
+tem fontes em desacordo, ~3–4 s Whittle vs 1230 ms Open303 — não
+escolher sem medir.)
 
-**808 (hardware — PENDENTE a análise completa; o que o código já mostra):**
-- `crates/orb-engine/src/tr808.rs` — accent por linha de step (coluna 0),
-  `ACCENT_VELOCITY = 100` no note mode, choke: "every SIMPLE voice's hold
-  is cleared (the choke)" (os hats se cortam), `live_note_on`. **Sem
-  flam** (o hardware 808 não tem flam). Original sem MIDI (DIN sync).
-- A tabela de vozes/controles do hardware 808 entra aqui quando a análise
-  808/303 pousar.
+**VCO:** serra por tiristor (curva-S, harmônicos pares) e quadrada
+derivada por waveshaper — duty **~71% (65 Hz) → ~45% (660 Hz)**
+dependente da nota. Motor: serra linear, quadrada com limiar fixo
+(`SQ_THRESH` 0,0457 → duty fixo ≈ 47,7%). TUNE: hardware ±500 cents
+(publicado) / ±700 cents (serviço); motor ±12 semitonos.
+
+**Slide:** gate alto 3,5/6 pulsos (**58,3%** de duty); o slide do passo
+N age no passo N+1 (sem re-disparo, sem antecipação); glide exponencial
+τ ≈ 12 ms (~60 ms para assentar). Motor: semântica confirmada (flag no
+passo anterior), mas gate **50%** (`gate_off = v + 24` de 48 ticks) e
+glide τ ≈ 17 ms (fórmula 1/12 do restante por bloco).
+
+**Pattern/song:** hardware 64 patterns, 7 tracks × 64 compassos, D.C.
+no fim da track, transpose por pattern; troca de track = latch no **fim
+da track**. Motor: 32 patterns (formato .rbs), latch de pattern na
+virada do compasso (comportamento do 909 — o manual do 303 não
+documenta latch em PATTERN PLAY). Note mode nosso: velocity ≥ 100 =
+accent (Sequentix usa 101 — cosmético), nota nova com outra segurada =
+legato/slide.
+
+**O manual NÃO dá:** cutoff/ressonância/env mod em Hz; slide em ms
+(~60 ms vêm do Devil Fish); accent em dB (só o circuito e as
+constantes RC); tabela de decay em ms. **Caveats:** Service Notes da
+303 com 403 no conversor (lidas por fetch de texto); TUNING ±500 vs
+±700 cents entre os documentos Roland.
+
+## 4. TR-808 + sampler 3-M4T1C — restart e choke certos; BD em duas vozes é ReBirth
+
+Análise completa em `research_notes/tr-808-tb-303-analise/tr-808.md`.
+Totalmente analógico, zero samples: o bloco comum é a rede **bridged-T**
+(filtro que ressoa ao pulso e morre sozinho). 11 vozes + accent, tempo
+40–300 BPM, 32 patterns, 12 tracks × 64 compassos. **Sem MIDI** (DIN
+sync); sem shuffle e sem flam no hardware (são acréscimos do ReBirth/
+plugin).
+
+**Como cada som é gerado:** BD = bridged-T com feedback + salto de
+frequência no ataque (~4–6 ms, dobra a frequência por meio ciclo) e
+queda lenta ("sigh"); ~56 Hz, decay 300–800 ms; TONE tira o click.
+SD = dois bridged-T + ruído branco (transistor rejeitado 2SC828-R);
+LEVEL/TONE/SNAPPY, sem DECAY/TUNE. Toms = mesmo circuito do BD, mais
+agudo (LT mistura ruído rosa); LEVEL/TUNING, sem decay. RS/CL =
+bridged-T + VCA "swing"; CP/MA = ruído branco, envelope dente-de-serra
+(duas palmas desencontradas), accent entra no VCA; CB = dois osciladores
+quadrados 540 + 800 Hz; CY/OH/CH = seis quadrados 205–800 Hz + dois
+passa-banda ~3440/~7100 Hz — decays CY 350–1200 ms, OH 90–600 ms,
+CH 50 ms fixos.
+
+**Accent — uma linha por passo** (AC, igual para todas as vozes; NÃO
+existe accent por voz no 808 — diferença para o 909): amplitude do
+COMMON TRIG 4 V sem accent, 4–14 V com accent (7–14 V em CB/CY/OH/CH);
+spec 0–10 dB (×1–×3,16). Motor (`tr808.rs`, `set_accent`):
+`accent = (AC * knob) * 0,03125 + 1,0`, knob 127 → **×4,97** (~+13,9
+dB) — **acima do teto do hardware**; semântica certa, faixa a decidir
+(clampar em ×3,16 ou recalibrar).
+
+**Controles por voz (hardware — o motor reproduz exatamente):** BD
+LEVEL/TONE/DECAY; SD LEVEL/TONE/SNAPPY; toms LEVEL/TUNING (+ chave
+→ conga); RS/CP/CB/CH só LEVEL (+ chave RS/CP); CY LEVEL/TONE/DECAY;
+OH LEVEL/DECAY; CH só LEVEL. Os 29 controladores do `tr808.rs` cobrem
+a tabela — **nada falta e nada sobra** (o plugin adiciona TUNE/DECAY/
+COMP por voz e SHUFFLE — copiar isso seria divergir do 808).
+
+**Retrigger = re-excita (não empilha):** `Voice::trigger` zera `pos` —
+restart, uma voz por lane, correto e testado. **Exceção — BD em duas
+vozes:** o motor alterna BD A/B com fade 0,99 (`BD_FADE`) — fiel ao
+ReBirth, mas o hardware tem **um só circuito** re-excitado; em BD
+denso o motor deixa duas caudas soarem juntas. **Choke CH→OH
+correto:** trigger do CH zera o `hold` das SIMPLE (só o OH carrega
+hold) — fiel ao ReBirth e ao hardware.
+
+**Pattern/song:** troca de rhythm só no fim do compasso tocado
+(Owner's Manual p. 13) — motor trava pattern/enable na virada
+(`s16 == 0`, `pattern_gate.latch`), certo. **Exceção do primeiro
+tempo não modelada:** no hardware, trocando no tempo 1 o novo rhythm
+entra no tempo 2 do compasso corrente. TAP = fill uma vez no próximo
+compasso (ou intro, parado); AUTO FILL IN a cada 2/4/8/12/16
+compassos; PRE-SCALE muda o valor do passo (12/24/16/32 passos).
+**Sem DIN sync, trigger outs, fill/intro ou pre-scale no motor** —
+correto: nada disso existe no ReBirth (trigger outs do hardware:
++15 V, 20 ms, nos passos de CB / CP(MA) / AC).
+
+**Saídas:** MULTI OUT 11 vozes (BD, SD, LC, MC, HC, CL, MA, CB, CY,
+OH, CH); ligar o cabo tira a voz do MASTER. Motor: 11 saídas
+(`OUTPUTS`) + mix — equivalente funcional.
+
+**Mapa de notas — GM vs plugin Roland (decisão):** nosso mapa
+(`docs/midi.md` §5.4, GM): 36 BD, 37 RS, 38 SD, 39 CP, 42 CH, 43/47/
+50 toms, 46 OH, 49 CY, **56 CB, 62–64 congas, 70 MA, 75 CL** — sem
+duplicatas. Plugin: 35/36 BD, 37 RS/CL, 38/40 SD, 39 CP/MA, 42/44 CH,
+41/43 LT, 46 OH, 45/47 MT, 49 CY, 48/50 HT, **51 CB**; 24–31 variações
+A–H (é o mapa do 909 aplicado ao 808). Recomendação da análise:
+alinhar com o plugin (referência viva); o hardware não resolve (não
+tem MIDI).
+
+**Caveats:** tabela de amplitudes por voz com OCR embaralhado nas
+linhas dos toms (conferir no original antes de usar número de tom);
+Owner's Manual 1980 via transcrição Simonklee (PDF direto com 403);
+decays do motor enquadram os do manual mas a forma do OH difere
+(hold + queda rápida vs decay exponencial) — medir por render.
 
 **Sampler 3-M4T1C (motor 909, gaps da revisão 06/12/2026):**
 - Pool de 4 vozes por lane **descarta** hits (o 909 reinicia a voz) —
@@ -267,6 +366,19 @@ cegamente no texto.
 12. **COMP no BD/SD (CC 22/27) e extras do plugin** — investigar no VST3
     do Elton; RANDOMIZE da 303 com SCALE SETTING como modelo para a
     Reborn AI gerar patterns.
+13. **Filtro da 303 (modo hardware?)** — maior divergência estrutural,
+    travada pelo corpus bit-exato; frente própria com decisão do Elton.
+14. **Accent da 303 com memória (capacitor 1 µF)** — medir 4 accents
+    seguidos (hardware/Open303 vs motor) antes de decidir.
+15. **BD da 808 em duas vozes** — medir em BD denso; decidir se vale
+    divergir do ReBirth (hardware tem um só circuito re-excitado).
+16. **Accent da 808 acima do teto (+13,9 dB vs +10 dB)** — medir e
+    decidir se clampamos em ×3,16.
+17. **Mapa de notas da 808: GM vs plugin Roland** — decisão
+    (recomendação: plugin, referência viva).
+18. **303: gate 50% vs 58,3%, glide ~17 ms vs ~12 ms, duty da quadrada**
+    — medir antes de tocar; TUNE ±12 vs ±5–7 semitonos é decisão de
+    "modo hardware".
 
 ## 9. O que NÃO fazer
 
